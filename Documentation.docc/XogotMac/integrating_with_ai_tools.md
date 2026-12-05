@@ -1,6 +1,7 @@
 # Integrating with AI tools
 
-Connect an external AI coding agent to Xogot for Mac.
+Connect an external AI coding agent that runs in its own terminal or editor to
+Xogot for Mac.
 
 ## Overview
 
@@ -16,6 +17,11 @@ Xogot for Mac includes two parts for this integration:
 - The `xo` tool connects the agent to Xogot. The agent can use `xo` as a Model
   Context Protocol (MCP) server or as a command-line tool. We recommend MCP.
 
+This page is for agents that you use in their own terminal or editor. To chat
+with an agent such as Claude Code or Codex in the Xogot chat, see
+<doc:External-Agents>. Xogot then connects the agent to the editor tools for
+you, and you do not need the setup on this page.
+
 To work with AI inside Xogot on Mac, iPad, or iPhone, use the built-in
 <doc:Coding-Assistant>. To add MCP tools or skills to the built-in assistant,
 see <doc:MCP-Servers> and <doc:Skills>. The skill and the MCP server on this page
@@ -24,8 +30,9 @@ are only for external agents.
 ## Connect an agent
 
 1. Open your project in Xogot.
-2. Open **Editor Settings**, then choose **AI > External Agents**.
-3. Keep **Interface for new installs** set to **MCP**.
+2. Open **Editor Settings**, then choose **AI > External agents**.
+3. Go to **Skills for Terminal Agents** at the top of the page. Keep
+   **Interface for new installs** set to **MCP**.
 4. Find your agent and choose a scope:
    - **Project** sets up the agent for the current project only.
    - **Global** sets up the agent for all your projects.
@@ -206,6 +213,10 @@ path is in the Xogot app bundle:
 
 Use `xo --help` and `xo <command> --help` to see the available commands.
 
+`xo --help` also lists `xo mcp-proxy`. Xogot uses this command to connect the
+agents in the Xogot chat to the editor tools. It works only when Xogot starts
+it. To connect an agent yourself, use `xo mcp`.
+
 ### Inspect and change a project
 
 Use these commands to get the state of the editor:
@@ -276,7 +287,7 @@ For the app-level command-line options that Xogot itself accepts, see
 
 ### The agent does not show the Xogot tools
 
-1. In **AI > External Agents**, make sure that the agent has a green check mark
+1. In **AI > External agents**, make sure that the agent has a green check mark
    and an **MCP** label. Check the scope that you use.
 2. Start a new session in the agent.
 3. If the agent asks you to trust the `xogot` server, approve it.
@@ -297,7 +308,7 @@ broker and instance services in the tool's sandbox configuration.
 ### You moved or renamed Xogot
 
 Installed skills and server entries use the full path to `xo`. If you move or
-rename Xogot, they cannot find it. Open **AI > External Agents** again and click
+rename Xogot, they cannot find it. Open **AI > External agents** again and click
 **Update** for each agent.
 
 ### You cannot install the skill

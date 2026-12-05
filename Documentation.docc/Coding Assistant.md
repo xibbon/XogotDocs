@@ -21,10 +21,11 @@ Choose the integration that fits where you want to work:
 | Integration | Use it when | Setup |
 | --- | --- | --- |
 | Built-in Coding Assistant | You want to work in Xogot on Mac, iPad, or iPhone. You want to add code, errors, or files to a conversation from the editor. | Connect a provider in **AI** settings and select a model. |
-| External AI agent | You want to use a separate AI coding tool with Xogot for Mac. | Install the Xogot skill and connect the MCP server for that tool in **AI > External Agents**. See <doc:integrating_with_ai_tools>. |
+| External agent in Xogot chat | You use a coding agent such as Claude Code, Codex, or Gemini CLI, and you want to chat with it in Xogot for Mac. | Add the agent in **AI > External agents > Agents in Xogot Chat**. See <doc:External-Agents>. |
+| External agent in a terminal | You want to use a separate AI coding tool in its own terminal or editor with Xogot for Mac. | Install the Xogot skill and connect the MCP server for that tool in **AI > External agents > Skills for Terminal Agents**. See <doc:integrating_with_ai_tools>. |
 
 On Mac, **Editor Settings > AI** has two sections: **Built-in AI** and
-**External Agents**. On iPad and iPhone, AI settings show the built-in assistant
+**External agents**. On iPad and iPhone, AI settings show the built-in assistant
 settings. Setting up an external agent does not connect a provider to the
 built-in assistant. Each integration has its own setup.
 
@@ -37,7 +38,7 @@ built-in assistant. Each integration has its own setup.
 1. Open a project in Xogot.
 2. Select the **Coding Assistant** button with the sparkles icon in the sidebar.
 3. If no provider is connected, select **Open AI Settings**.
-4. On Mac, select **Built-in AI** if the AI settings show **External Agents**.
+4. On Mac, select **Built-in AI** if the AI settings show **External agents**.
 5. Select **Add Provider**.
 6. Select a provider under **Sign In** or **API Key**.
 7. Complete the sign-in instructions. For an API key, enter the key and select
@@ -78,6 +79,10 @@ On Mac, press **Command-0** to show the assistant. In AI settings, use
 **Open Conversations In** to choose **Editor Tab** or **Assistant Window**.
 Hold **Option** when you select **New Conversation** to use the other location.
 Press **Shift-Command-0** to open a new assistant window.
+
+On Mac, if you added external agents, select **File > New > New Conversation
+With** to select **Built-in AI** or an agent. The new conversation button in the
+sidebar has the same menu. See <doc:External-Agents>.
 
 @Image(source: "coding-assistant-conversation.png", alt: "An assistant window with a request about player.gd, completed tool actions, and a response about movement and jumping.") {
     The assistant reads the sample player script and explains its movement controls.
@@ -178,5 +183,7 @@ For install steps, skill locations, and the `SKILL.md` format, see
   a limited command set.
 - If the assistant does not use a skill, check that the skill is enabled in
   **Skills > Manage Skills**. Then start a new conversation.
+- If an external agent in the Xogot chat does not start, use the
+  troubleshooting steps in <doc:External-Agents>.
 - If an external tool cannot reach Xogot for Mac, use the troubleshooting steps
   in <doc:integrating_with_ai_tools>.

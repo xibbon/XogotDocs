@@ -18,7 +18,7 @@ a link to a `SKILL.md` file, or from a file on your device. Skills are available
 on Mac, iPad, and iPhone where the Coding Assistant is enabled.
 
 Skills for the built-in assistant are different from the skill that you install
-for external AI agents in **AI > External Agents**. For external agents, see
+for external AI agents in **AI > External agents**. For external agents, see
 <doc:integrating_with_ai_tools>.
 
 > Important: A skill gives instructions to the assistant. A skill can also

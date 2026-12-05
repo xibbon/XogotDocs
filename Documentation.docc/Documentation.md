@@ -37,6 +37,7 @@ Follow a complete learning path for Xogot or jump directly into a focused Xogot 
     - <doc:Embedded-Game-View>
     - <doc:Onscreen-Controls>
     - <doc:Coding-Assistant>
+    - <doc:External-Agents>
     - <doc:MCP-Servers>
     - <doc:Skills>
 }
@@ -59,6 +60,7 @@ Follow a complete learning path for Xogot or jump directly into a focused Xogot 
 @Links(visualStyle: detailedGrid) {
     - <doc:Publishing-to-the-App-Store>
     - <doc:mac_command_line>
+    - <doc:External-Agents>
     - <doc:integrating_with_ai_tools>
     - <doc:MacSourceControl>
     - <doc:Mac-Testing>
@@ -126,6 +128,7 @@ Follow a complete learning path for Xogot or jump directly into a focused Xogot 
 - <doc:Differences-Mac>
 - <doc:Publishing-to-the-App-Store>
 - <doc:mac_command_line>
+- <doc:External-Agents>
 - <doc:integrating_with_ai_tools>
 - <doc:MacSourceControl>
 - <doc:Mac-Testing>

@@ -34,10 +34,14 @@ Use the built-in <doc:Coding-Assistant> to ask questions, change your project,
 and get help with errors inside Xogot. That guide also explains how to choose
 an AI integration.
 
-You can also connect an external AI coding tool to control Xogot, change files,
-and debug issues. Open **Editor Settings > AI > External Agents** and click
-**Install** for your tool. Xogot installs a skill and, for most tools, registers
-its own MCP server.
+You can also chat with an external coding agent, such as Claude Code, Codex, or
+Gemini CLI, in the Xogot chat. Xogot starts the agent and gives it the Xogot
+editor tools. See <doc:External-Agents>.
+
+To use an external AI coding tool in its own terminal or editor, open
+**Editor Settings > AI > External agents** and click **Install** for your tool
+in **Skills for Terminal Agents**. Xogot installs a skill and, for most tools,
+registers its own MCP server.
 
 The built-in assistant can also use MCP servers to access additional services.
 See <doc:MCP-Servers> for setup instructions.
