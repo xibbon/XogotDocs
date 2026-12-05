@@ -23,6 +23,22 @@ Each build below lists changes since the previous Mac build on the same
 branch. Builds 2429, 2466, and 2492 are on `testflight-mac`. Builds 2430,
 2442, 2468, 2471, 2475, 2482, and 2493 are on `testflight-mac-4.8`.
 
+## Next build
+
+### Improvements
+
+- **External agents in the Xogot chat**: you can now chat with an external coding agent, such as Claude Code, Codex, or Gemini CLI, in the same chat as the Built-in AI. Xogot starts the agent on your Mac and speaks to it through the Agent Client Protocol (ACP). The agent uses its own account and models, and Xogot gives it the Xogot editor tools, so that it can examine the open scene, edit nodes, and run your project. See <doc:External-Agents>.
+
+    - Add agents in **Editor Settings > AI > External agents > Agents in Xogot Chat**. Select **Browse Agents…** to add an agent from the ACP registry, or **Add Agent…** to enter a command yourself. **Test Connection** shows each step of the connection and a protocol trace.
+    - Start a conversation with **File > New > New Conversation With**, or with the new conversation button in the sidebar. Xogot remembers the agent that you used last.
+    - Before Xogot runs an agent that uses `npx` or `uvx` for the first time, it shows the package and the command and asks you to confirm.
+    - The controls of the agent, such as its model and mode, show below the message field. You can send messages while the agent works; Xogot sends them when the agent completes its turn, or immediately with **Stop and Send**.
+    - **Xogot Editor Tools** sets what the agent can do with the Xogot editor tools: **Ask**, **Accept Edits**, **Read only**, or **Allow all**. Xogot asks before protected operations. This setting does not limit the agent's own file edits and shell commands.
+    - If an agent is not signed in, select **Open in Terminal** to run its sign-in command, then **I've Signed In**.
+    - **Restore Files to Before This Message** also works in agent conversations, and Xogot tells the agent that the files changed.
+
+- **AI settings**: the **External agents** page now has the agents for the Xogot chat and, in **Skills for Terminal Agents**, the skill and MCP setup for agents that you use in a terminal. See <doc:integrating_with_ai_tools>.
+
 ## Build 2603
 
 # Improvements
