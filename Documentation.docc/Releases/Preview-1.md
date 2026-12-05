@@ -2,6 +2,80 @@
 
 Release notes for our preview release of Xogot to TestFlight.
 
+## Build 5719
+
+## Improvements
+
+- **3D Toolbar Space Saving:** On iPhone, iPad, and visionOS, 3D Select, Measure (Godot 4.7+), and List Nodes are now grouped under a long-press menu on the first Transform tool. This frees three toolbar slots.
+
+- **Modeler selection workflow:** Add to Selection now stays enabled across multiple touch selections until you turn it off, instead of reverting after the first selection. Extrude on Next Drag remains a one-shot option. **#3475**
+
+- **Modeler precision for small shapes:** Parametric shapes now use scale-relative minimums, preventing tiny models from collapsing or producing unusable geometry. Test creating and editing very small cubes, cylinders, and other parametric shapes. **#3527**
+
+- **Modeler preferences persist:** Orientation and X-Ray changes made through shortcuts are now saved and restored. Also verify the updated separation between Editor Settings, Action Options, Selection & Handles, and action-scoped live-bar Reset.
+
+- **More reliable GitHub sign-in:** iOS GitHub browser authentication now retries after the app is suspended while you enter the code, rather than reporting that sign-in failed after returning to Xogot. **#3542**
+
+- **Clearer collision-tool guidance:** `xo modeler action` and `xo modeler actions` now explain that `setCollider` and `setTrigger` create invisible collision/trigger volumes, and show how to create visible collision or add collision to an existing mesh.
+
+- **More robust remote-control tooling:** Modeler CLI bevel requests now construct their options safely, with regression coverage for bevel flags and command help. **#3526**
+
+## Bug fixes
+
+- **Safer editor teardown:** Export/run destination menus and deployment actions no longer call engine APIs after the Godot editor has been destroyed, avoiding teardown crashes and stale deployment state. **#3550**
+
+- **Deployment sheet state fixes:** Deployment errors no longer reset an active deployment, dismissed or failed device pairing can be started again, and web-template requests are no longer lost when already pending. **#3551**
+
+- **Modeler bevel crash fixed:** Running the `xo` Modeler bevel command no longer crashes while building its argument options. **#3526**
+
+## Build 5704
+
+### Improvements
+
+- Skeleton3D’s **Create Physical Skeleton** command is now available in the
+  Swift editor port. Select a rigged Skeleton3D and use the command to generate
+  a `PhysicalBoneSimulator3D`, physical bones, capsule collision shapes, and
+  appropriate pin joints; the operation participates in Undo/Redo. The editor
+  now explains why it cannot proceed for an empty skeleton, a skeleton outside
+  the scene tree, or a rig with no parented bones.
+
+- The iPhone launcher settings are now accessible with stack-based navigation. Test opening launcher settings on iPhone and navigating back and forth through the settings screens.
+
+- The **Integrate → Commit…** menu command now takes you directly to Source Control and opens the commit composer for the project’s root repository, so staged work is ready to describe and commit.
+
+- Game-tab controls now adapt better to the available space and are localized. Check the Run controls on different iPhone and iPad sizes and in translated environments.
+
+- Hardware Return and Shift-Return handling is improved in the Agent composer on iOS and visionOS. Test sending with Return, inserting a newline with Shift-Return, and keypad Enter with a hardware keyboard.
+
+- Version information can now be selected and copied.
+
+# Bug fixes
+
+- Fixed crashes in multi-instance game handling. #3543
+
+- Fixed out-of-bounds errors when finding scripts on nodes with internal children, such as ScrollContainer. Also fixed move/reparent operations under parents with internal children that could fail while incorrectly reporting success. #3547
+
+- Fixed game audio mute configuration when starting a game, addressing a long-standing legacy bug. Test starting games with mute enabled and disabled.
+
+## Build 5681
+
+### Improvements
+
+- **A rebuilt Inspector experience.** The Inspector now hosts Godot editor-plugin controls directly alongside Xogot’s native controls, rather than relying on harvested Godot widgets. Exercise it with everyday scene editing: select nodes and resources, edit properties, expand embedded resources, and use specialized editors for curves, gradients, GradientTexture2D, StyleBoxes, fonts, meshes, textures, viewport previews, and AnimationTree Tree Root.
+
+- **AI skill management:** In AI settings, install, browse, and toggle skills for the built-in agent. #3432
+
+- **Localized game sharing:** Game upload, download, and share-link screens now use localized text. Open a `share.xogot.com` or `xogot://game` link and test the new mascot loader and transfer flow.
+
+- **Editor task progress:** Long-running editor operations now show an overlay progress window immediately, update while Godot is busy, and disappear when the task finishes or the project closes. Test cancellation and repeated tasks with the same name.
+
+## Bug fixes
+
+- **AnimationTree refresh:** Changing the Tree Root now updates the inspector correctly, and undo/redo refreshes the panel and property list.
+
+- **Safer editor metadata handling:** UI mapping and scene-import state no longer log engine errors when optional metadata is absent.
+
+
 ## Build 5657 
 
 ### Improvements

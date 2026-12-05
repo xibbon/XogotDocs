@@ -32,8 +32,8 @@
             }
 
             @Step {
-                Select **Preferences** in the Add Mesh palette. Look at the collider
-                settings.
+                Open the **More** menu in the Add Mesh palette and select
+                **Preferences…**. Look at the collider settings.
 
                 Mesh and convex collision shapes follow geometry changes. Box shapes
                 change size only when automatic resize is on. Xogot does not change

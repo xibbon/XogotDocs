@@ -23,9 +23,87 @@ Each build below lists changes since the previous Mac build on the same
 branch. Builds 2429, 2466, and 2492 are on `testflight-mac`. Builds 2430,
 2442, 2468, 2471, 2475, 2482, and 2493 are on `testflight-mac-4.8`.
 
-## Build 2557 
+## Build 2603
 
-# Xogot for Mac — build 2557
+# Improvements
+
+- **Detachable Bottom panels**: you can now selectively detach most of the bottom panels in Xogot, so you get additional space to work with.   The detachable panels now get an icon for it on the dividing line. 
+
+- **Performance**: we landed our latest set of improvements to reduce CPU and battery life.   Godot tends to do a lot of work when idling, and we have eliminated most of the busy work that was not doing anyhing other than burning CPU cycles and energy. 
+- **Destination Picker** now opens with cached simulator destinations immediately, then shows a clear scan cue while it refreshes available devices.
+
+# Bug fixes
+
+- Fixed Cmd-W after closing the last editor tab so it follows the standard window-close flow, including preserving the app and Assistant windows if you cancel an unsaved-changes prompt. #3563
+
+- Fixed Modeler’s **Inset Faces** controls: the panel now reports the maximum usable inset width, clamps typed values to it, and opens successfully when a remembered width is too large for the current selection. #3489, #3488
+
+- We now check games before launching for common errors, it is a slightly better improvement than getting a console error plus a popup.
+
+- Fixed the New Folder dialog in the macOS folder bar so its name field receives focus automatically. #3525
+
+- Improved the progress overlay window on MacOS, it now uses the same approach we used on iOS - it is more resilient.
+
+- Improved CoreAudio idle handling so audio can sleep when unused and wake promptly when playback starts, reducing unnecessary background work.
+
+## Build 2581
+
+### Improvements
+
+- **3D Toolbar Refactoring:** 3D Select, Measure (Godot 4.7+), and List Nodes are now grouped under a long-press menu on the first Transform tool. This frees three toolbar slots; verify the long-press menu and the conditional Components button in Ruler mode.
+
+- **Modeler selection workflow:** Add to Selection now stays enabled across multiple touch selections until you turn it off, instead of reverting after the first selection. Extrude on Next Drag remains a one-shot option. **#3475**
+
+- **Modeler precision for small shapes:** Parametric shapes now use scale-relative minimums, preventing tiny models from collapsing or producing unusable geometry. Test creating and editing very small cubes, cylinders, and other parametric shapes. **#3527**
+
+- **Modeler preferences persist:** Orientation and X-Ray changes made through shortcuts are now saved and restored. Also verify the updated separation between Editor Settings, Action Options, Selection & Handles, and action-scoped live-bar Reset.
+
+- **Clearer collision-tool guidance:** `xo modeler action` and `xo modeler actions` now explain that `setCollider` and `setTrigger` create invisible collision/trigger volumes, and show how to create visible collision or add collision to an existing mesh.
+
+- **Clearer signing diagnostics:** When the selected development team or App Store Connect credentials do not match available certificates, signing errors now show the relevant team IDs and certificate details to help identify the mismatch.
+
+## Bug fixes
+
+- **macOS editor stability:** Godot frames now run after AppKit finishes its layout flush, preventing a re-entrant layout crash. Frame updates are also more resilient when moving between displays, opening menus or modal panels, and minimizing or hiding the editor.
+- **Deployment sheet stability:** Deployment sheets and alerts no longer trigger AppKit constraint loops or leak sheet navigation UI into the editor toolbar. **#3551**
+- **Deployment workflow fixes:** Saving an export preset no longer cancels an in-progress deployment; dismissing or failing device pairing allows another attempt; pending Web-template installation requests are preserved; and Clean Build now shows progress while preventing Run from interrupting it. **#3551**
+- **Safer editor teardown:** Export/run destination menus and deployment actions no longer call engine APIs after the Godot editor has been destroyed, avoiding teardown crashes and stale deployment state. **#3550**
+- **Modeler bevel crash fixed:** Running the `xo` Modeler bevel command no longer crashes while building its argument options. **#3526**
+
+## Build 2571
+
+### Improvements
+
+- Skeleton3D’s **Create Physical Skeleton** command is now available in the
+  Swift editor port. Select a rigged Skeleton3D and use the command to generate
+  a `PhysicalBoneSimulator3D`, physical bones, capsule collision shapes, and
+  appropriate pin joints; the operation participates in Undo/Redo. The editor
+  now explains why it cannot proceed for an empty skeleton, a skeleton outside
+  the scene tree, or a rig with no parented bones.
+
+- The **Integrate → Commit…** menu command now takes you directly to Source Control and opens the commit composer for the project’s root repository, so staged work is ready to describe and commit.
+
+- The AI button now sits beside the scene selector in the Mac toolbar, rather than being separated from it across the toolbar.
+
+- New Project remembers the last location chosen on macOS, making it quicker to create several projects in the same workspace.
+
+- In the AI composer, **Shift-Return** now inserts a newline instead of submitting the prompt. This also preserves normal editing behavior for selections, undo, and input methods.
+
+- Version information can now be selected and copied.
+
+### Bug fixes
+
+- #3547 Fixed failures while opening scripts or moving/reparenting nodes beneath controls that create internal children, such as `ScrollContainer`. Script lookup no longer hits “index out of bounds,” and moves/reparents use the same child indexing as Godot rather than appearing to succeed after a failed operation.
+
+- #3543 Fixed a crash in multi-instance editor automation for file moves, renames, and removals performed through `xo`.
+
+- Fixed audio mute state not carrying over when you muted audio before pressing Play; newly launched games now start muted as expected.
+
+- Skeleton3D viewport editing is more robust when switching between skeletons or editing a rig: bone handles and selection stay tied to the active skeleton, stale selection is cleared after bone reordering, gizmos refresh after rest-pose changes, and state is cleaned up when a skeleton leaves the tree.
+
+- Fixed stale property-editor rows being used by the Modeler editor.
+
+## Build 2557 
 
 ### Improvements
 

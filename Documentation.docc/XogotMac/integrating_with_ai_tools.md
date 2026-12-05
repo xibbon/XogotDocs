@@ -1,50 +1,176 @@
 # Integrating with AI tools
 
-Xogot for Mac includes a small command-line tool, `xo`, and a bundled skill
-that teaches AI coding agents Godot game design and how to use `xo`. Together, they let chat-based
-developer tools inspect and drive a running Xogot editor instead of guessing
-from project files alone.
+Connect an external AI coding agent to Xogot for Mac.
 
-Use this integration when you want an AI tool to inspect the active scene, read
-editor state, capture screenshots, edit nodes, open files, run the project, or
-debug a project that is already open in Xogot.
+## Overview
+
+An external agent, such as Claude Code, Codex, or Cursor, can control a running
+Xogot editor. The agent can inspect the active scene, capture screenshots, edit
+nodes, run the project, and debug it. It does not have to guess from the project
+files alone.
+
+Xogot for Mac includes two parts for this integration:
+
+- The **Xogot Game Design** skill teaches the agent Godot game design and how to
+  control Xogot.
+- The `xo` tool connects the agent to Xogot. The agent can use `xo` as a Model
+  Context Protocol (MCP) server or as a command-line tool. We recommend MCP.
 
 To work with AI inside Xogot on Mac, iPad, or iPhone, use the built-in
-<doc:Coding-Assistant>. That page explains how to choose an AI integration and
-connect a provider. This page explains how to connect an external AI tool on Mac.
+<doc:Coding-Assistant>. To add MCP tools or skills to the built-in assistant,
+see <doc:MCP-Servers> and <doc:Skills>. The skill and the MCP server on this page
+are only for external agents.
 
-To add MCP tools to the built-in assistant, see <doc:MCP-Servers>. To add
-skills to the built-in assistant, see <doc:Skills>. The skills on this page are
-only for external AI agents.
+## Connect an agent
 
-## Install the Xogot skill
+1. Open your project in Xogot.
+2. Open **Editor Settings**, then choose **AI > External Agents**.
+3. Keep **Interface for new installs** set to **MCP**.
+4. Find your agent and choose a scope:
+   - **Project** sets up the agent for the current project only.
+   - **Global** sets up the agent for all your projects.
+5. Click **Install**. Xogot installs the skill. For most agents, it also adds the
+   MCP server to the agent's configuration file.
+6. If the row shows **MCP Setup...**, add the server yourself. See
+   <doc:#Add-the-MCP-server-yourself>.
+7. Start a new session in your agent. Some agents ask you to trust a project MCP
+   server the first time that you open the project.
 
-Open **Editor Settings**, then choose **AI > External Agents**. This section
-shows the bundled **Xogot Game Design** skill, its version, and the supported
-AI agents.
+@Image(source: "external-agents-settings.png", alt: "External Agents settings with MCP selected. Claude Code and OpenAI Codex CLI are installed, GitHub Copilot shows an MCP Setup button, and the other agents show an Install button.") {
+    A green check mark shows that the skill and the MCP server are ready.
+}
 
-For each agent you use, choose a scope and click **Install**:
+To test the connection, keep the project open in Xogot and ask your agent:
+"Which scene is open in Xogot?"
 
-- **Project** installs the skill into the current project. Use this when you
-  want the project to carry its Xogot instructions with it.
-- **Global** installs the skill into your home directory. Use this when you want
-  the same Xogot instructions available to that agent across projects.
+## Choose between MCP and CLI
 
-Each agent shows the status of its installed skill:
+| Interface | How the agent controls Xogot | Use it when |
+| --- | --- | --- |
+| **MCP** (recommended) | The agent calls Xogot tools directly and can do many steps in one call. | Your agent supports MCP. |
+| **CLI** | The agent runs `xo` commands in its shell. Xogot does not change the agent's configuration file. | Your workflow uses only the shell, or you do not want to register an MCP server. |
+
+**Interface for new installs** does not change the agents that you already set
+up. The label next to each installed agent shows the interface that it uses.
+
+### Change an agent from CLI to MCP
+
+If you installed the skill with an earlier version of Xogot, the agent uses CLI.
+An update of the skill does not change the interface. To use MCP, open the
+**...** menu for the agent and choose **Switch to MCP (Recommended)**.
+
+To go back, choose **Switch to CLI** from the same menu. Xogot also removes the
+server entry that it added.
+
+## Add the MCP server yourself
+
+Xogot does not edit the configuration files of GitHub Copilot, Cline, and Hermes
+Agent. For these agents, install the skill, then click **MCP Setup...**. Copy the
+entry and add it to the file that Xogot shows.
+
+To connect an agent that is not in the list, click **MCP Setup...** below
+**Other MCP clients**. You can use any client that can start a local MCP server.
+
+@Image(source: "external-agents-mcp-setup.png", alt: "MCP Setup for Claude Code, with a Terminal command and a JSON entry for .mcp.json. Each has a Copy button.") {
+    Choose a client to see its command or its configuration entry.
+}
+
+Many clients use this format:
+
+```json
+{
+  "mcpServers": {
+    "xogot": {
+      "command": "/Applications/Xogot.app/Contents/MacOS/xo",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+Some clients use a different format. **MCP Setup** shows the correct entry for
+each client in the list.
+
+### MCP configuration files
+
+| Agent | Project scope | Global scope | Who adds the server |
+| --- | --- | --- | --- |
+| Claude Code | `.mcp.json` | `~/.claude.json` | Xogot |
+| OpenAI Codex CLI | `.codex/config.toml` | `~/.codex/config.toml` | Xogot |
+| Gemini CLI | `.gemini/settings.json` | `~/.gemini/settings.json` | Xogot |
+| GitHub Copilot | `.vscode/mcp.json` (VS Code) | `~/.copilot/mcp-config.json` (Copilot CLI) | You |
+| Pi | `.pi/mcp.json` | `~/.pi/agent/mcp.json` | Xogot |
+| Cursor | `.cursor/mcp.json` | Not supported | Xogot |
+| Qwen Code | `.qwen/settings.json` | `~/.qwen/settings.json` | Xogot |
+| Cline | Uses the global file | `cline_mcp_settings.json` in your editor's global storage folder | You |
+| OpenCode | `opencode.json` | `~/.config/opencode/opencode.json` | Xogot |
+| Hermes Agent | Uses the global file | `~/.hermes/config.yaml` | You |
+
+Pi must have MCP support. If your version does not include it, run
+`pi install npm:pi-mcp-adapter`.
+
+> Note: A project configuration file contains the full path to `xo` on your Mac.
+> Before you commit the file to a shared repository, make sure that your team has
+> Xogot in the same location. If not, use **Global** scope.
+
+## Tools in the MCP server
+
+The server gives the agent three tools. The agent uses them to find and call the
+other Xogot tools, so the full list of tools does not fill its context.
+
+| Tool | Purpose |
+| --- | --- |
+| `xo_search` | Finds Xogot tools and shows how to call them. |
+| `xo_inspect` | Runs a script that can only read. The agent uses it to examine scenes and capture screenshots. |
+| `xo_execute` | Runs a script that can make changes. The agent uses it to edit and save scenes, and to run and test the project. |
+
+You can start your agent before Xogot. The agent can search for tools immediately,
+but a project must be open in Xogot before the agent can inspect or change it.
+
+### Limit what the agent can do
+
+Add options after `mcp` in the server entry:
+
+| Option | Effect |
+| --- | --- |
+| `--read-only` | Removes `xo_execute`. The agent can inspect the project but cannot change it through the server. |
+| `--no-eval` | Blocks the tools that run GDScript code from the agent. |
+| `--allow-quit` | Lets the agent quit Xogot. This is off by default. |
+| `--app <name>` | Sets the Xogot instance that the server uses by default. |
+| `--timeout <milliseconds>` | Sets the default time limit for `xo_execute`, from 1000 to 600000. |
+
+For example, these arguments let the agent inspect a project only:
+
+```json
+"args": ["mcp", "--read-only"]
+```
+
+Xogot does not change or remove a server entry that you customize. If you move
+Xogot, update the path in that entry yourself.
+
+## Update or remove the integration
+
+The status of each agent tells you what to do:
 
 | Status | Action |
 | --- | --- |
-| Installed and current | The **Installed** menu has **Reinstall** and **Remove**. |
-| Outdated | This version of Xogot has a newer skill. Click **Update**. |
-| Modified | You changed the installed files. Click **Replace** to install the version that Xogot includes. Xogot shows the two versions and asks before it replaces your files. |
-| Installed for another copy of Xogot | The skill runs `xo` from a different copy of Xogot. Click **Update**. |
+| A new skill version is available | Click **Update**. |
+| You changed the skill after you installed it | Click **Replace...** to install the version that Xogot includes. Xogot shows the two versions and asks before it replaces your files. |
+| The skill or the server uses `xo` from another location | Click **Update**. If you customized the server entry, click **MCP Setup...** and correct the path yourself. |
+| The server is not in the configuration file | Click **Register MCP**. |
+| Xogot cannot read the configuration file | Correct the syntax of the file, or click **MCP Setup...** and add the server yourself. |
+
+To remove the integration, open the **...** menu for the agent and choose
+**Remove**. If the agent uses MCP, Xogot also removes the server entry that it
+added. Remove customized entries, and entries in files that Xogot does not edit,
+yourself.
 
 Earlier versions of Xogot installed the skill as a single file in a folder
-named `xogot`. Xogot shows that installation as outdated. When you update it,
-Xogot asks first. Then it removes the `xogot` folder and installs the skill in
-the `xogot-game-design` folder.
+named `xogot`. When you update that installation, Xogot asks first. Then it
+removes the `xogot` folder and installs the skill in the `xogot-game-design`
+folder.
 
-## Skill file locations
+### Skill file locations
 
 The skill is a folder named `xogot-game-design`. The folder has a `SKILL.md`
 file and other files, such as references, that the agent reads when necessary.
@@ -66,22 +192,23 @@ The location depends on the AI agent and the selected scope:
 Project scope requires an open project. Cursor supports only project-scoped
 skills because it does not have a user-global skills folder.
 
-## The `xo` command
+## Use the `xo` command line
 
-`xo` is the command-line control surface for Xogot for Mac. It talks to a
-running Xogot instance through Xogot's macOS broker and instance APIs.
+Agents that use the CLI interface run `xo` commands in their shell. You can also
+use these commands in Terminal and in your own scripts.
 
-The installed skill gives the full path to the `xo` tool in your copy of Xogot,
-so AI tools can run commands such as:
+The examples on this page use `xo` without a path to make them shorter. The full
+path is in the Xogot app bundle:
 
 ```bash
-xo --help
+/Applications/Xogot.app/Contents/MacOS/xo --help
 ```
 
-## What AI tools can do with `xo`
+Use `xo --help` and `xo <command> --help` to see the available commands.
 
-The installed skill tells an agent to prefer `xo` when it needs live editor
-state. Useful commands include:
+### Inspect and change a project
+
+Use these commands to get the state of the editor:
 
 ```bash
 xo list
@@ -92,7 +219,7 @@ xo scene tree
 xo editor screenshot ./xogot-shot.png
 ```
 
-Agents can also use `xo` to modify the editor:
+Use these commands to change and run the project:
 
 ```bash
 xo node create /Main/Camera3D --type Camera3D
@@ -118,7 +245,18 @@ xo list
 xo --app "My Project" editor state
 ```
 
-## Launching Xogot from `xo`
+### Run scripts and find tools
+
+The tools in the MCP server are also available from the shell. Use `xo api` to
+find a tool and `xo js` to run a script:
+
+```bash
+xo api search camera
+xo api describe xo_camera_create
+xo js --read-only 'text(await tools.xo_editor_state())'
+```
+
+### Launch Xogot from `xo`
 
 `xo` can also launch or activate Xogot instances. This is useful for AI tools
 that need to open a project before inspecting it:
@@ -136,7 +274,16 @@ For the app-level command-line options that Xogot itself accepts, see
 
 ## Troubleshooting
 
-Run `xo doctor` when a chat tool cannot reach Xogot:
+### The agent does not show the Xogot tools
+
+1. In **AI > External Agents**, make sure that the agent has a green check mark
+   and an **MCP** label. Check the scope that you use.
+2. Start a new session in the agent.
+3. If the agent asks you to trust the `xogot` server, approve it.
+
+### The agent cannot reach Xogot
+
+Make sure that your project is open in Xogot. Then run `xo doctor`:
 
 ```bash
 xo doctor
@@ -147,25 +294,15 @@ inside a sandbox, the sandbox may block that communication. In that case, run
 the command from an unsandboxed terminal, or allow Mach lookup for the Xogot
 broker and instance services in the tool's sandbox configuration.
 
-Use `xo --help` and `xo <command> --help` to discover the current command
-surface. The bundled skill is intentionally written to tell agents to ask `xo`
-for help before using unfamiliar commands.
+### You moved or renamed Xogot
 
-## Notes on `xo`
+Installed skills and server entries use the full path to `xo`. If you move or
+rename Xogot, they cannot find it. Open **AI > External Agents** again and click
+**Update** for each agent.
 
-The installed skill runs `xo` by its full path in the Xogot app bundle:
+### You cannot install the skill
 
-```bash
-/Applications/Xogot.app/Contents/MacOS/xo --help
-```
-
-The examples on this page use `xo` without a path to make them shorter. Your
-agent uses the full path from the skill.
-
-The **External Agents** section shows the location of Xogot. If you move or
-rename Xogot, the installed skills cannot find `xo`. Open **AI > External
-Agents** again and click **Update** for each agent.
-
-If macOS runs Xogot from a temporary location, you cannot install skills. This
-occurs when you open Xogot from a downloaded disk image or from the Downloads
-folder. Move Xogot to the Applications folder, then open it again.
+If macOS runs Xogot from a temporary location, you cannot install skills or
+register the server. This can occur when you open Xogot from a downloaded disk
+image or from the Downloads folder. Move Xogot to the Applications folder, then
+open it again.

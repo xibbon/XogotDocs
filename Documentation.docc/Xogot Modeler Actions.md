@@ -15,8 +15,8 @@ The menu groups the commands by intent: **Select**, **Build**, **Separate**,
 groups.
 
 A command that cannot run on the current selection shows in gray. Each entry
-below tells you what the command needs. For the menu, the live bar, and the
-Options sheet, see the Actions section of <doc:Xogot-Modeler>.
+below tells you what the command needs. For the menu, the live bar, and **Action
+Options**, see the Actions section of <doc:Xogot-Modeler>.
 
 Shortcuts use Option on macOS and iPadOS. On a keyboard without an Option key,
 use Alt. Command shortcuts use Ctrl on those keyboards.
@@ -128,7 +128,7 @@ Use it to extend a selection outward without clicks on each element.
 - Select a seam of edges, then grow to get the faces on both sides of it.
 - Select one vertex at the top of a sphere, then grow to select the cap.
 
-**Restrict by Angle** in Options stops the growth at hard corners. With the
+**Restrict by Angle** in **Action Options** stops the growth at hard corners. With the
 default angle of 15°, a selection grows across a flat floor but stops at the
 walls. Turn it off to grow around corners. The action needs at least one
 selected element.
@@ -488,9 +488,9 @@ Use it to make one part of a mesh into its own thing.
 - Detach faces to a separate part in the same object so that you can move them
   without an effect on their neighbors.
 
-Select one or more faces first. The **Detach & Duplicate** category in Options
-chooses a new object or the same object. The action shows a sheet and asks for
-confirmation.
+Select one or more faces first. The **Detach & Duplicate** category in **Action
+Options** chooses a new object or the same object. The action shows a sheet and
+asks for confirmation.
 
 ### Duplicate Faces
 
@@ -504,9 +504,9 @@ Use it to make a copy of part of a surface.
 - Duplicate one face, then move it away and extrude it to start a new object.
 - Duplicate the curved faces of a pillar to make a second pillar.
 
-Select one or more faces first. The **Detach & Duplicate** category in Options
-chooses a new object or the same object. The action shows a sheet and asks for
-confirmation.
+Select one or more faces first. The **Detach & Duplicate** category in **Action
+Options** chooses a new object or the same object. The action shows a sheet and
+asks for confirmation.
 
 ## Join
 
@@ -764,7 +764,7 @@ Use it to make a symmetric copy.
 - Mirror a stair to make the stair for the other side of a hall.
 - Mirror a one-sided sign to make it readable from behind.
 
-The **Mirror** category in Options sets the axes, and whether the result is a
+The **Mirror** category in **Action Options** sets the axes, and whether the result is a
 new node. Turn on **Duplicate** to keep the original. The action shows a sheet
 and asks for confirmation.
 

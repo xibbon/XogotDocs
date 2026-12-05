@@ -194,12 +194,12 @@
 
             @Step {
                 To change the start value of the bevel, select **Options** beside
-                **Paint**, and open the **Bevel** category.
+                **Paint**, select **Action Options…**, and open the **Bevel** category.
 
                 Changes save immediately. The next bevel starts with the new value.
 
                 @Image(source: "modeler-03-options-bevel.png",
-                       alt: "The Options sheet with the Bevel category selected")
+                       alt: "The Action Options sheet with the Bevel category selected")
             }
         }
     }

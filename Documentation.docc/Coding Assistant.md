@@ -21,11 +21,11 @@ Choose the integration that fits where you want to work:
 | Integration | Use it when | Setup |
 | --- | --- | --- |
 | Built-in Coding Assistant | You want to work in Xogot on Mac, iPad, or iPhone. You want to add code, errors, or files to a conversation from the editor. | Connect a provider in **AI** settings and select a model. |
-| External AI agent | You want to use a separate AI coding tool with Xogot for Mac. | Install the Xogot skill for that tool in **AI > External Agents**. See <doc:integrating_with_ai_tools>. |
+| External AI agent | You want to use a separate AI coding tool with Xogot for Mac. | Install the Xogot skill and connect the MCP server for that tool in **AI > External Agents**. See <doc:integrating_with_ai_tools>. |
 
 On Mac, **Editor Settings > AI** has two sections: **Built-in AI** and
 **External Agents**. On iPad and iPhone, AI settings show the built-in assistant
-settings. An external skill installation does not connect a provider to the
+settings. Setting up an external agent does not connect a provider to the
 built-in assistant. Each integration has its own setup.
 
 @Image(source: "coding-assistant-settings.png", alt: "AI settings with Built-in AI selected, a connected provider, and tool approval set to Ask.") {

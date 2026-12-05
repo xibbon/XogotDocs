@@ -10,8 +10,11 @@ that the service supports. Xogot already supplies project and editor tools.
 Add an MCP server when you need access to another service.
 
 First, connect an AI provider as described in <doc:Coding-Assistant>. Then add
-an MCP server in the built-in AI settings. Installing a skill for an external
-AI tool does not configure MCP servers for the built-in assistant.
+an MCP server in the built-in AI settings.
+
+This page is about servers that the built-in assistant uses. Xogot for Mac also
+includes its own MCP server, which lets external agents control the editor. To
+connect an external agent, see <doc:integrating_with_ai_tools>.
 
 ## Choose a connection type
 

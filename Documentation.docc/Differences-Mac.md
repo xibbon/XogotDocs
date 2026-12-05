@@ -35,12 +35,12 @@ and get help with errors inside Xogot. That guide also explains how to choose
 an AI integration.
 
 You can also connect an external AI coding tool to control Xogot, change files,
-and debug issues. Open **Editor Settings > AI > External Agents** and install
-the Xogot skill for your tool.
+and debug issues. Open **Editor Settings > AI > External Agents** and click
+**Install** for your tool. Xogot installs a skill and, for most tools, registers
+its own MCP server.
 
-External agents control Xogot through the `xo` tool. The built-in assistant can
-also use MCP servers to access additional services. See <doc:MCP-Servers> for
-setup instructions.
+The built-in assistant can also use MCP servers to access additional services.
+See <doc:MCP-Servers> for setup instructions.
 
 Learn more in <doc:integrating_with_ai_tools>.
 

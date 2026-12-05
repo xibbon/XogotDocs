@@ -74,8 +74,8 @@ You can add a shape in two ways:
 The palette marks the last shape that you used. Press **Option-Shift-K** to create
 that shape immediately. Cube is the initial shape.
 
-The palette also contains **Make Selected Mesh Editable**, **Options**, and
-**Preferences**.
+The palette also contains **Make Selected Mesh Editable** and a **Snap** toggle.
+Its **More** menu opens **Action Options…**, **Preferences…**, and **Help**.
 
 Each new shape uses the grid material and gets the collision that you set in the
 Modeler preferences. Xogot selects the new mesh. One Undo removes the complete
@@ -344,15 +344,19 @@ faces. A completed handle drag is one undo step.
 - On a touch screen, turn on **Extrude on Next Drag** in the HUD. The next handle
   drag extrudes one time. The control then turns off.
 
-The Modeler preferences set the handle orientation (Global, Local, or Normal), the
-pivot (selection center, individual origins, or active element), and the snap
-behavior.
+Open **Options** beside **Paint** in the viewport HUD to open the **Selection &
+Handles** popover. Use it to set handle orientation (Global, Local, or Normal),
+pivot (Center, Individual, or Active), rectangle selection, Shift selection,
+**Select Hidden**, and **X-ray**. The popover also has quick **Snap** toggles
+(**As Group**, **All Axes**) and quick **Display** toggles (**Dimensions**,
+**Scene Info**). Rectangle selection, Shift selection, and snapping defaults are
+also in [Preferences](#Preferences).
 
-In Vertex mode, turn on **Soft Selection** in the viewport HUD or Options.
-Set a radius measured along mesh edges and choose a Linear, Smooth, Sharp, or
-Constant curve. Move, rotate, and scale then affect nearby connected vertices.
-Disconnected parts stay in place. Falloff controls how quickly the influence
-decreases within the radius.
+In Vertex mode, turn on **Soft Selection** in the **Selection & Handles**
+popover or in [Action Options](#Action-Options). Set a radius measured along mesh
+edges and choose a Linear, Smooth, Sharp, or Constant curve. Move, rotate, and
+scale then affect nearby connected vertices. Disconnected parts stay in place.
+Falloff controls how quickly the influence decreases within the radius.
 
 To type exact values, use **Offset Elements**, or edit **Vertex Positions** in the
 inspector. Vertex Positions accepts local or world coordinates.
@@ -401,11 +405,12 @@ Some actions show their result and then open the **live bar** below the viewport
 - Offset Elements
 
 @Image(source: "modeler-ref-live-bar.png",
-       alt: "The live bar for Extrude Faces, with the distance value, Options, Undo, and Done")
+       alt: "The live bar for Extrude Faces, with the distance value, Reset, Undo, and Done")
 
-Change the values in the live bar and look at the result. Select **Done** to keep
-the result as one undo step. Select **Undo** or press Escape to restore the mesh and
-the selection from before the action.
+Change the values in the live bar and look at the result. Select **Reset** to
+restore defaults only for the active action's shown parameters. Select **Done**
+to keep the result as one undo step. Select **Undo** or press Escape to restore
+the mesh and the selection from before the action.
 
 If you select another element, change mode, start a tool, or start another edit,
 Xogot keeps the current result first.
@@ -454,21 +459,22 @@ can add or remove nodes in the scene. They show a sheet, and you must confirm th
 An action that is not valid for the selection does not change the mesh. See
 <doc:Xogot-Modeler-Actions> for what each action does and when to use it.
 
-## Options
+## Action Options
 
-**Options** sets the start values for actions, such as the extrude distance and the
-bevel distance. Open it from the button beside **Paint**, or from the Options icon
-beside **Add Mesh**. You do not have to select a node.
+**Action Options** sets Soft Selection and starting values for mesh actions, such
+as the extrude distance and bevel settings. Open **Action Options…** from the
+**Selection & Handles** popover (**Options** beside **Paint**), or from the
+**More** menu in the **Add Mesh** palette. You do not have to select a node.
 
 @Image(source: "modeler-ref-options-sheet.png",
-       alt: "The Options sheet with the Bevel category selected")
+       alt: "The Action Options sheet with the Bevel category selected")
 
-Options has these categories: Snapping, Soft Selection, Extrude, Inset, Bevel, Weld,
-Subdivide, Fill Hole, Detach & Duplicate, Offset, Mirror, Grow Selection, Viewport
-Feedback, Generated Data, and Appearance & Logging. You can search the categories.
+Action Options has 11 searchable categories: Soft Selection, Extrude, Inset,
+Bevel, Weld, Subdivide, Fill Hole, Detach & Duplicate, Offset, Mirror, and Grow
+Selection.
 
-Changes save immediately. The sheet has no Apply or Cancel button. **Reset to
-Defaults** restores all the saved Modeler values.
+Changes save immediately. The sheet has no Apply or Cancel button. **Reset
+Category** restores defaults only for the selected category.
 
 ## Cut a face
 
@@ -949,10 +955,22 @@ A stripped mesh is a normal Godot mesh. The scene also opens in stock Godot.
 
 ## Preferences
 
-The Modeler page in Editor Settings contains the selection, snapping, collider,
-lightmap, export, appearance, overlay, and logging settings. To open it, select
-**Preferences** in the Add Mesh palette. Action start values are in
-[Options](#Options).
+The Modeler page in Editor Settings contains global Modeler settings. It
+includes Selection defaults (**Rectangle Selection** and **Shift Selection**),
+**Creation and Snapping** defaults (**Snap to Grid**, **Snap as Group**, **Snap
+All Axes**), **Viewport Feedback** (including **Experimental Features**),
+**Generated Data** (colliders, lightmap UVs, and export stripping), and
+**Appearance and Logging**.
+
+To open it, choose **Preferences…** from the **More** menu in the **Add Mesh**
+palette, or open Editor Settings directly. **Reset Modeler Settings** asks for
+confirmation, restores the settings on this page to defaults, and keeps your
+Action Options values.
+
+Quick handle, selection, snapping, and **Display** (**Dimensions**, **Scene
+Info**) controls are in the **Selection & Handles** popover (**Options** beside
+**Paint**). Action starting values and full Soft Selection settings are in
+[Action Options](#Action-Options).
 
 ## Script Modeler edits
 
