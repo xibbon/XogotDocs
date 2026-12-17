@@ -2,6 +2,140 @@
 
 Release notes for our preview release of Xogot to TestFlight.
 
+## Build 5840
+
+### Improvements
+
+- **Scripting: A much more capable Modeler:** more capabilities for agents to create 3D models and inspect existing models via our `xo` tool, and we added support for batch editing of models and scenes.
+
+- **Better UV and merge tools:** `merge-uv2` can preserve existing UV2 data, while UV unwrap and UV2 rebuild support concise summary output. Test merges with valid and invalid UV2 data.
+
+- **More reliable exports:** multi-node GLB exports now preserve child transforms and combined placement; export origins can be selected as first, world, or center. Material duplication is reduced, mirrored non-indexed meshes export correctly, and auto-UV calculations remain consistent with world-space transforms.
+
+- **Editor launch improvements:** `xo` can reuse an existing editor for `--editor` launches and resolves local destinations faster. Launch reservations improve coordination when multiple instances start at once.
+
+**Redesigned Share & Export.** One sheet now handles sharing and exporting, with share links for a specific build. Uploads and share links show a new mascot loader with progress, retry and diagnostics, and those screens are now translated.
+
+## Bug fixes
+
+- Fixed a crash spotted in the wild #3619 in ThorVG library used by Godot.
+
+- Fixed a pre-existing Basis row/column interpretation error in modeler viewport checks.
+
+- Fixed modeler batch and paging edge cases, including overflow-safe page bounds, complete face-referenced vertex pages, accurate truncation flags, and termination of paging loops.
+
+- Fixed UV, transform, material-deduplication, mirrored-mesh, and multi-node export edge cases described above.
+
+- Updated translations and refreshed the Godot, SwiftGodot, and XogotUI engine/framework revisions used by the app.
+
+## Build 5833 
+
+### Improvements
+
+- **More capable code editor:** Updated the iOS editor engine and added optional code folding, including fold controls in the gutter and settings that apply consistently to code and shader editors. Test folding on GDScript and shaders, reopen the project, and verify the preference is retained.
+
+- **Better large-file editing:** The editor now does less repeated layout and highlighting work and improves scrolling, wrapping, selection, and caret handling for large or long-line files. Test very large scripts, long unbroken lines, wrapped text, and rapid typing/scrolling.
+
+- **Improved syntax highlighting:** Updated Tree-sitter support and syntax presentation, with better JSON/JSON5 language detection. Test highlighting in JSON, JSON5, GDScript, and files with injected/nested syntax.
+
+- **New editor text features:** The updated editor supports improved spell checking, tap corrections, optional dictionary actions, Writing Tools integration, and more complete syntax highlight styles/token backgrounds. Test these with the iOS keyboard and Writing Tools in a script or Markdown file.
+
+- **Better new-project setup:** New projects now write the correct renderer features and `.editorconfig`; the project-creation flow exposes renderer details and Git options. Test creating projects with each renderer and with Git enabled, then verify the generated files and initial repository state.
+
+- **Upgraded PiSwift Support:** Xogot’s built-in coding agent has been updated to PiSwift 1.10.0, including improved model identification in durable agent sessions.   This includes support for GPT Astra 6.3
+
+- **Godot 4.8 compatibility:** Added Godot 4.8 markup/admonition support in help content. Test 4.8 documentation pages containing admonitions and code blocks.
+
+- Project names containing quotes or backslashes are now written safely into `project.godot`, and newly created projects include an `.editorconfig` like projects created by Godot itself.
+
+### Bug fixes
+
+- **Breakpoint context menus:** Fixed long-press handling so breakpoint context menus can be opened reliably. Test long-pressing breakpoints in the script editor, including near edge-slide gesture zones.
+- **3D Environment Sky Energy no longer snaps back while dragging the slider.** Adjust the Sky Energy value in the 3D settings and verify that the slider stays under your pointer and the preview retains the value you set.
+- **Output interactions:** Fixed taps on output links, selection retention, implicit SwiftTerm links, and triple-tap row selection. Test tapping file/error links, selecting output text, and triple-tapping an output row.
+- **Text substitution in breakpoint editing:** Disabled smart quotes, dashes, and other automatic substitutions where they corrupt breakpoint expressions. Type breakpoint conditions using quotes and dashes and verify the entered text is unchanged.
+- **Git HTTP diagnostics:** HTTP error responses from libgit2 now expose more useful error bodies and warn when GitHub repository scope is missing. Test cloning/pulling with an invalid credential or insufficient GitHub token and verify the error explains what happened.
+- **Markup parser state:** Fixed code-block state leaks and stray closing `</aside>` output in documentation rendering. Test documentation containing nested code blocks and admonitions.
+- **VisionOS editor safety:** Fixed visual-audit issues and guarded unavailable sheet presentation APIs. Test breakpoint navigation and sheets on supported/unsupported visionOS configurations.
+
+## Build 5811
+
+### Improvements
+
+- **Conditional breakpoints are now available in the script editor.** Right-click a gutter breakpoint and choose **Add Conditional Breakpoint…** or **Edit Breakpoint…**, then enter an expression that must be true before execution stops. This works across GDScript, Swift, and C#/.NET debugging. Try putting a breakpoint inside a busy loop and stopping only when a counter reaches a specific value, or when an object property matches the case you are chasing.
+
+# Bug fixes
+
+- Fixed a null-camera crash path when a camera override is configured before the scene root enters the tree. #3596
+
+## Build  5803
+
+### Improvements
+
+- **Texture preview details:** The texture preview now shows an optional information overlay with the texture dimensions, format, mipmap count, and memory usage. Use the info button to hide or show the overlay. Memory reporting includes mipmaps. (#3416)
+
+- **Inspector resource workflow:** Creating a resource from a property’s **New…** menu now opens that resource directly in the Inspector, making it easier to configure immediately. This applies to node properties while leaving scripts, shaders, arrays, dictionaries, metadata, remote inspection, TileSet, and import settings behavior unchanged. (#3413)
+
+### Bug fixes
+
+- **AI model configuration:** Fixed custom provider/model selection when providers expose the same model ID, preventing the picker from silently selecting the built-in provider. Custom context-window and output-token limits are now retained, and requests are capped appropriately to avoid OpenRouter HTTP 402 billing errors.
+
+## Build 5786
+
+### Improvements
+
+- **Code completion is easier to drive with a hardware keyboard**: use keyboard navigation to move through completion results, and accept a suggestion without immediately reopening the completion popup when only its inline hint needs refreshing. (#3594)
+
+- **Modeler edge selection is much easier to see**: hovered edges use a bright cyan preselection color and are drawn 3× thicker; selected edges are drawn 2× thicker. Test this with editor colors enabled, including on mesh outer edges. (#3482)
+
+- **Notification placement is configurable and safe on iPhone/iPad**: choose from three positions at the top or bottom of the editor. Bottom notifications stay above the bottom panel, undo/redo controls, and tab bar, and follow the panel when it moves. (#3366)
+
+### Bug fixes
+
+- **Completion suggestions no longer accept on the first tap**: tapping a selected row once leaves it selected; tap the same row again within a short interval to accept it.
+
+- Fixed an editor crash when a project stops very early during startup—for example, on a GDScript parse error—while the debugger’s camera override is being activated. #3596
+
+## Build 5770 (Beta: 928)
+
+### Improvements
+
+- **Assistant notifications and alerts**: You can now configure how notifications are delivered (positions) but for Agent Coding and you can fine tune what to do when the assistant needs input, it completed or is working.
+
+- **In-game screenshots** — Capture screenshots of the running game, and we remove the the floating toolbar appearing in the image (#3481)
+
+## Bug fixes
+
+- **Multi-touch input** — A second finger no longer registers immediately while another finger is moving. Test two-finger gestures and rapid touch movement. (#3569)
+
+- **GDScript packed-array reload crash** — Fixed a crash  when reloading scripts involving packed arrays.  We caught this by a user in the wild, and we fixed all the engine issues that caused it.
+
+- **Modeler workflow refinements.** The 3D editor menu can add meshes, the Modeler toolbar stays visible above the bottom bar, and vertex elements are easier to see. New dissolve commands are available for editing mesh topology; try them on a selected set of vertices or edges.
+
+## Build 5746 (Beta: 917)
+
+### Improvements
+
+- **Create editable meshes directly from Add Node on iPhone and iPad.** Parametric shapes—including cubes, spheres, cylinders, planes, toruses, prisms, arches, doors, and Bézier curves—can now be added as editable meshes. Try creating each shape from an empty scene, then edit it in the Modeler. The flow also keeps mesh creation and generated collision nodes together in one undo step.
+
+- **More reliable touch and gesture input.** Touch cancellation, multi-finger release, movement, long-press offsets, and view hit-testing are handled more defensively. Test interrupted touches, multi-touch gestures, and touches near the edges of the game view.
+
+- **Performance**: we landed our latest set of improvements to reduce CPU and battery life.   Godot tends to do a lot of work when idling, and we have eliminated most of the busy work that was not doing anyhing other than burning CPU cycles and energy.
+
+# Bug fixes
+
+- **Prevent failed game launches when no main scene is configured.** Full-screen and standalone launches now validate the project’s main scene first and show the scene picker or an “Open in Editor” option instead of starting a broken game. Try launching a project with no main scene from the project manager, the full-screen option, and the debugger’s Run Game button.
+
+- **iPad View menu restored — fixes #3566.** The Inspector filter shortcut conflicted with iPadOS Find & Replace, causing most View menu items to disappear. The shortcut is now different on iPad; verify that the complete View menu is available.
+
+- **Inset Faces respects the valid width — fixes #3489, #3488.** Modeler now shows the maximum inset width, clamps typed values, and opens safely when a remembered value is too large for the current selection. Try inset faces on selections with different geometry and cancel to confirm the previous width is restored.
+
+- **Editable-mesh body creation no longer fails after partially changing the scene.** Quad and file meshes can now be added as Static or Rigid bodies without the missing collision-type error, and StaticBody3D failures report the correct body type.
+
+- **Thread synchronization is safer during startup and shutdown.** Executor waits now guard against spurious wakeups, and stopping before a thread starts—or while multiple callers stop it—no longer hangs or leaves work running. This improves reliability when creating and tearing down background game instances.
+
+- **The iPhone code editor respects the New Conversation setting — fixes #3520.** Turn the setting off and verify that the New Conversation button disappears from the code editor tab bar.
+
 ## Build 5719
 
 ## Improvements

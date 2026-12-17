@@ -199,6 +199,20 @@ When the debugger breaks on a breakpoint, a green triangle arrow is visible in
 the script editor's gutter. This arrow indicates the line of code the debugger
 broke on.
 
+### Conditional breakpoints
+
+Xogot adds conditional breakpoints to GDScript. Right-click the gutter, or
+touch and hold it on iPad and iPhone, and select **Add Conditional
+Breakpoint...**. You can then:
+
+- Stop only when an expression, such as `health <= 0`, is true.
+- Ignore a number of hits before the game stops.
+- Log or speak a message that contains values, play a sound, or run a debugger
+  command when the breakpoint is hit.
+- Continue the game automatically after these actions.
+
+See <doc:Conditional-Breakpoints> for the details.
+
 ## Debug project settings
 
 In the project settings, there is a **Debug** category with subcategories which

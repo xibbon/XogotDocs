@@ -98,15 +98,18 @@ Note that unlike primitive and convex shapes, a concave collision shape doesn't
 have an actual "volume". You can place objects both outside of the shape as
 well as inside.
 
-You can generate a concave collision shape from the editor by selecting a
-MeshInstance3D and using the **Mesh** menu at the top of the 3D viewport. The
-editor exposes two options:
+To generate a concave collision shape, select a `MeshInstance3D`. Open the
+**Mesh** menu at the top of the 3D viewport and select **Create Collision
+Shape…**. Set **Collision Shape Type** to **Trimesh**.
 
-- **Create Trimesh Static Body** is a convenient option. It creates a StaticBody
-containing a concave shape matching the mesh's geometry.
+For **Collision Shape Placement**, choose one of these options.
 
-- **Create Trimesh Collision Sibling** creates a CollisionShape node with a
-concave shape matching the mesh's geometry.
+- **Static Body Child** adds a `StaticBody3D` below the mesh. The body contains a
+  `CollisionShape3D` that matches the mesh surface.
+- **Sibling** adds a `CollisionShape3D` beside the mesh. Use this option when the
+  mesh is already a child of a `StaticBody3D`.
+
+Select **Create**. The mesh stays visible during gameplay.
 
 > Seealso:
 >

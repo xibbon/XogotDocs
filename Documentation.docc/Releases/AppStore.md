@@ -2,6 +2,89 @@
 
 Release notes for public releases of Xogot to the App Store.
 
+## Release 1.7.20
+
+### Features
+
+**Conditional breakpoints.** You can now set conditions to trigger a breakpoint and associated different actions when the breakpoint is triggered. 
+
+**Assistant notifications.** You get alerts when the AI needs input, finishes or hits an error. They show as in-app banners, beeps and haptics, or as system notifications when Xogot is in the background. A new setting chooses where they appear (three slots at the top, three at the bottom).
+
+**Code folding** for GDScript (including `#region`), JSON/JSON5, Markdown headings and GLSL, with animated chevrons and a setting to turn it off.
+
+**Redesigned Share & Export.** One sheet now handles sharing and exporting, with share links for a specific build. Uploads and share links show a new mascot loader with progress, retry and diagnostics, and those screens are now translated.
+
+**Improved Batter Life.**  We continued our quest to eliminiate busy work in the editor.
+
+## Smaller Improvements
+
+- **Editable meshes from Add Node on iOS:** cube, sphere, cylinder, plane, torus, prism, arch, door and Bezier.
+
+- **Game screenshot on iOS:** captures the running game without the floating toolbar and opens the share sheet.
+
+- **Project Settings:** a banner with "Save & Restart" appears when a change needs the editor restarted.
+
+- **Git:**
+  - New "Commit…" item in the Integrate menu.
+  - Clearer HTTP 403 errors, and a warning when a GitHub token lacks the `repo` scope.
+  - GitHub browser sign-in no longer fails when you switch to the browser on iOS.
+  - Diff views scroll smoothly on large changesets.
+
+- **Modeler:**
+  - Settings are split between Editor Settings and Action Options, and the action panel has a Reset for that action only.
+  - Inset shows the maximum allowed width.
+  - "Add to Selection" stays on until you turn it off.
+  - Hovered and selected edges are easier to see.
+  - Millimetre-scale shapes are supported.
+
+- **AnimationTree:** you can set the Tree Root from the panel when it is empty. 
+
+- **Skeleton3D:** new "Create Physical Skeleton".
+
+- **AI settings:** a "Max output tokens" cap (fixes OpenRouter credit errors), and the model picker now tells apart providers that share a model ID.
+
+- **Progress overlay:** on iOS and Mac it replaces the progress sheet. Short tasks no longer flash a dialog.
+
+- **Toolbars:** on iOS, 3D Select, Measure and List Nodes now sit in a long-press menu, freeing three slots. On Mac, the AI button sits next to the scene selector.
+
+## Even smaller
+
+- Open tabs and breakpoints are no longer saved in `project.godot`, so there's less noise in Git commits.
+
+- iOS Output panel: triple-tap selects a whole row, and tapping links works.
+
+- Code completion works with hardware keyboard arrows and Return.
+
+- iPhone launcher has access to Settings. Version info can now be selected and copied.
+
+- **About 121 distinct problems fixed**
+
+- **About 18 crashes fixed**, plus 4 errors at editor shutdown that were filling crash reports. The crashes were in:
+  
+## Release 1.7.16
+
+This contains a fix for a crash that affected LLM users.
+
+### We’re bringing built-in Git support to Xogot
+
+You can now clone repositories directly from your project list, choose where they’re stored, and open them automatically when cloning finishes. Manage repositories without relying on third-party apps, copying files between locations, or using workflows that compromise performance.
+
+The new Git client lets you review and stage changes, commit, pull, push, switch and manage branches, and work with remote repositories from GitHub, other HTTPS providers, SSH-based servers, or your own Git hosting. Git LFS is supported for game projects, and the built-in AI agent can work alongside Git while keeping the editor reliably refreshed as files, branches, and scenes change.
+
+### Expanded Agent and Editor Tooling
+
+The built-in agent can now work with more of your project directly, including shaders, VisualShader graphs, bounded resource graphs, themes, builders, navigation baking and path queries, collision shapes and bodies, project file moves and renames, and stepping game frames. Agent-driven changes are designed to work reliably with undo and recovery workflows.
+
+Graph editors have received a broad refresh, with improved cards, connections, menus, grid rendering, zooming, node placement, and saved viewport position. Canvas keyboard shortcuts now respect keyboard focus, while graph editors gain improved add-node controls, port polish, and N and F shortcuts for hardware-keyboard workflows.
+
+### Improved Modeling
+
+Modeler now supports immediate shape placement on iPad, and the viewport HUD remains accessible above the tab bar on iPhone.
+
+### AppClips
+
+You can now share your creations with AppClips without your friends having to download Xogot.
+
 ## Release 1.7.12
 
 ### Improvements

@@ -295,6 +295,22 @@ to the game when you resume.
 In a project that mixes languages, breakpoints in `.gd` files and breakpoints in
 `.cs` files are routed to the correct debugger automatically.
 
+### Conditional breakpoints
+
+Right-click the gutter and select **Add Conditional Breakpoint...**, or
+right-click a breakpoint and select **Edit Breakpoint...**. You can give a
+breakpoint a C# condition, such as `health <= 0`, and an ignore count. You can
+also add actions: log or speak a message, play a sound, run a debugger command,
+or run a shell command. The managed debugger evaluates the condition and the
+`@exp@` expressions in a message.
+
+On a simulator or a device the game runs on NativeAOT, and LLDB cannot
+evaluate C#. There, you cannot use a condition, and an `@exp@` expression in a
+message shows an error. Ignore counts and the other actions work. The
+breakpoint editor shows a notice when this limit applies.
+
+See <doc:Conditional-Breakpoints> for all the options.
+
 ### Debugging a deployed game
 
 Breakpoints work on every run destination, not only in the **Local Editor**.
@@ -369,6 +385,9 @@ C# support is new. These are the limits today:
   apart from strings, arrays and lists.
 - A project that uses both Swift and C# gets Swift breakpoints on a device, not
   C# ones.
+- On a simulator or a device, a breakpoint cannot have a C# condition, and a
+  message cannot show the value of a C# expression. Ignore counts and other
+  actions work.
 - Deploying and exporting are not the same thing. Xogot builds, signs and
   installs a C# project on your own Mac, simulator, iPhone or iPad. It cannot
   yet produce a distributable build of a C# project for TestFlight or the App
@@ -382,4 +401,5 @@ collections work in C#, see the Godot documentation for C#.
 
 - <doc:Differences-Mac> — how Xogot for Mac differs from Godot on Mac
 - <doc:mac_swift> — the same integration, for Swift
+- <doc:Conditional-Breakpoints> — conditions, ignore counts and actions
 - <doc:Mac-Preview> — release notes for Xogot for Mac

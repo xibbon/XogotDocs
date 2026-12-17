@@ -23,7 +23,90 @@ Each build below lists changes since the previous Mac build on the same
 branch. Builds 2429, 2466, and 2492 are on `testflight-mac`. Builds 2430,
 2442, 2468, 2471, 2475, 2482, and 2493 are on `testflight-mac-4.8`.
 
-## Next build
+## Build 2683
+
+### Improvements
+
+- Fine tuned the **New Project** window to use a popover for additional information and adjusts the initial window size.
+
+- Xogot’s built-in coding agent has been updated to PiSwift 1.10.0, including improved model identification in durable agent sessions.   This includes support for GPT Astra 6.3
+
+## Bug fixes
+
+- Fixed durable coding-agent conversations losing the useful results from direct `xo_*` tool calls. Scene/project inspection data is now passed back to the model, while screenshots and other embedded images are attached as images rather than dumped as base64 text into the conversation.
+
+## Build 2679
+
+### Improvements
+
+- The **New Project** dialog now lets you choose the renderer your game will start with: **Forward+**, **Mobile**, or **GL Compatibility** and you can toggle whether to setup Git for you at that point or not
+
+- Scripted project creation supports renderer selection and optional Git setup: use `--new-project <path>` with `--renderer mobile`, `--renderer compatibility` (or `gl_compatibility`), and `--git` / `--no-git`.
+
+- Project names containing quotes or backslashes are now written safely into `project.godot`, and newly created projects include an `.editorconfig` like projects created by Godot itself.
+
+### Bug fixes
+
+- Creating or enabling Git for a folder that is already inside a Git worktree now recognizes the existing repository rather than treating the folder as a new standalone repository.
+
+- The New Project workflow rejects `.` and `..` as project names, preventing accidental creation in an unexpected directory.
+
+- The New Project sheet cannot be dismissed or cancelled while files are actively being created, avoiding partially abandoned project-creation runs.
+
+
+## Build 2675
+
+### Improvements
+
+- **Code folding is now a configurable editor preference.** 
+
+- **GitHub connection failures provide more useful diagnostics.** When Git operations fail over HTTP, Xogot can surface the server’s response rather than a generic transport failure. GitHub personal-access tokens that lack the required `repo` scope now produce a clear warning, and rate-limit responses are distinguished from invalid credentials.
+
+### Bug fixes
+
+- **3D Environment Sky Energy no longer snaps back while dragging the slider.** Adjust the Sky Energy value in the 3D settings and verify that the slider stays under your pointer and the preview retains the value you set.
+
+- **Editor session state no longer dirties `project.godot` on routine use.** Open script and shader tabs, breakpoints, and their disabled state are now stored in the project’s untracked `.godot/editor/xogot_editor_state.cfg` file instead of `project.godot`. Existing project state is migrated automatically, keeping commits free of per-user editor noise. #3600
+
+## Build 2658
+
+### Improvements
+
+- **Conditional breakpoints are now available in the script editor.** Right-click a gutter breakpoint and choose **Add Conditional Breakpoint…** or **Edit Breakpoint…**, then enter an expression that must be true before execution stops. This works across GDScript, Swift, and C#/.NET debugging. Try putting a breakpoint inside a busy loop and stopping only when a counter reaches a specific value, or when an object property matches the case you are chasing.
+
+- Xogot’s MCP tools now explicitly recognize Godot projects and direct connected AI clients to operate through Xogot rather than using the Godot command line or editing project files directly.
+
+### Bug fixes
+
+- Fixed shutdown-time Godot errors that could be reported when closing the macOS editor after using the debugger, Modeler export tools, Skeleton3D, or Modeler gizmos. Xogot now avoids trying to unregister native plugins that Godot has already released.
+
+- Fixed a null-camera crash path when a camera override is configured before the scene root enters the tree. #3596
+
+## Build 2646
+
+### Improvements
+
+- **Inspector resource workflow:** Creating a resource from a property’s **New…** menu now opens that resource directly in the Inspector, making it easier to configure immediately. This applies to node properties while leaving scripts, shaders, arrays, dictionaries, metadata, remote inspection, TileSet, and import settings behavior unchanged. (#3413)
+
+## Build 2644
+
+### Improvements
+
+- **Texture preview details:** The texture preview now shows an optional information overlay with the texture dimensions, format, mipmap count, and memory usage. Use the info button to hide or show the overlay. Memory reporting includes mipmaps. (#3416)
+
+- **Modeler edge selection is much easier to see**: hovered edges use a bright cyan preselection color and are drawn 3× thicker; selected edges are drawn 2× thicker. Test this with editor colors enabled, including on mesh outer edges. (#3482)
+
+### Bug fixes
+
+- **Notification placement is configurable and safe on iPhone/iPad**: choose from three positions at the top or bottom of the editor. Bottom notifications stay above the bottom panel, undo/redo controls, and tab bar, and follow the panel when it moves. (#3366)
+
+- Fixed an editor crash when a project stops very early during startup—for example, on a GDScript parse error—while the debugger’s camera override is being activated. #3596
+
+- Fixed code-completion rows being inserted on the first click when the row was already selected. A completion now requires a second click on that same row, as intended.
+
+- Stopped spurious “Background state is not supported by this display server” errors from appearing twice in the Output panel whenever a debugger redraw occurs while execution is paused.
+
+## Build 2622
 
 ### Improvements
 
@@ -37,18 +120,44 @@ branch. Builds 2429, 2466, and 2492 are on `testflight-mac`. Builds 2430,
     - If an agent is not signed in, select **Open in Terminal** to run its sign-in command, then **I've Signed In**.
     - **Restore Files to Before This Message** also works in agent conversations, and Xogot tells the agent that the files changed.
 
-- **AI settings**: the **External agents** page now has the agents for the Xogot chat and, in **Skills for Terminal Agents**, the skill and MCP setup for agents that you use in a terminal. See <doc:integrating_with_ai_tools>.
+-  **External agents Skill Update**: We now have a more efficient system for token usage for external agents, similar to the system that we use on iOS.   It still uses the same SKILL.md integration route, but now get access to a dynamic MCP server that supports `codemode` See <doc:integrating_with_ai_tools>.
 
-## Build 2603
+- **Restart directly after changing Project Settings.** When a setting requires a restart, Project Settings now presents a restart banner with **Save & Restart**, so you can apply the change and get straight back to testing without manually quitting and reopening the editor.
 
-# Improvements
+- **Assistant notifications and alerts**: You can now configure how notifications are delivered (positions) but for Agent Coding and you can fine tune what to do when the assistant needs input, it completed or is working.
+
+- **Modeler workflow refinements.** The 3D editor menu can add meshes, the Modeler toolbar stays visible above the bottom bar, and vertex elements are easier to see. New dissolve commands are available for editing mesh topology; try them on a selected set of vertices or edges.
+
+- **Clearer BlendSpace 1D labels.** Animation BlendSpace 1D now shows animation names where possible instead of long resource paths.
+
+- **More reliable Swift scripting and engine lifecycle.** Updated SwiftGodot improves object lifetime handling, array-return safety, signal awaiting, generated editor documentation, and shutdown behavior for Swift-based extensions.
+
+### Bug fixes
+
+- Fixed a macOS hang in the Inspector layout when opening **Project Settings**.
+- Fixed the **Attach/New Script** sheet changing size unexpectedly on macOS; it now remains fixed while you fill it out. #3363
+- Fixed macOS text-field crashes caused by invalid `String.Index` selections.
+- Fixed an engine crash related to reloading GDScript code that uses packed arrays. #3587
+- Fixed **Clean** (⇧⌘K) so it clears the project cache and restarts the editor correctly. #3415
+- Fixed mouse-move handling on multi-display Mac setups and reduced associated IPC activity.
+- Fixed embedded macOS accessibility queries, stale `AnimationPlayer` pointers, and several embedded-engine startup/shutdown failure paths.
+- Fixed failed asset imports not retrying after their source file changes.
+- Fixed the editor code font-size preference after the setting was renamed. #3450
+- Fixed 2D resize and anchor handles so their hit targets scale correctly with the editor scale. #3430
+- Fixed native game file dialogs on macOS. #542
+
+
+## Build 2603/2604
+
+### Improvements
 
 - **Detachable Bottom panels**: you can now selectively detach most of the bottom panels in Xogot, so you get additional space to work with.   The detachable panels now get an icon for it on the dividing line. 
 
-- **Performance**: we landed our latest set of improvements to reduce CPU and battery life.   Godot tends to do a lot of work when idling, and we have eliminated most of the busy work that was not doing anyhing other than burning CPU cycles and energy. 
+- **Performance**: we landed our latest set of improvements to reduce CPU and battery life.   Godot tends to do a lot of work when idling, and we have eliminated most of the busy work that was not doing anyhing other than burning CPU cycles and energy.
+
 - **Destination Picker** now opens with cached simulator destinations immediately, then shows a clear scan cue while it refreshes available devices.
 
-# Bug fixes
+### Bug fixes
 
 - Fixed Cmd-W after closing the last editor tab so it follows the standard window-close flow, including preserving the app and Assistant windows if you cancel an unsaved-changes prompt. #3563
 

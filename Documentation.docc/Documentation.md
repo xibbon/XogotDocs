@@ -35,6 +35,7 @@ Follow a complete learning path for Xogot or jump directly into a focused Xogot 
     - <doc:Xogot-Modeler>
     - <doc:Asset-Placer>
     - <doc:Embedded-Game-View>
+    - <doc:Conditional-Breakpoints>
     - <doc:Onscreen-Controls>
     - <doc:Coding-Assistant>
     - <doc:External-Agents>
@@ -114,6 +115,7 @@ Follow a complete learning path for Xogot or jump directly into a focused Xogot 
 - <doc:Onscreen-Controls>
 - <doc:Publishing-to-the-Web>
 - <doc:Remote-Debugging>
+- <doc:Conditional-Breakpoints>
 - <doc:iOSSourceControl>
 - <doc:Working-with-Source-Control>
 - <doc:Xogot-Connect>

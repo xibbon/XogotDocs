@@ -855,10 +855,12 @@ Select **Save UV Image**, and choose a location. The default file name is
 The tutorial <doc:06.modeler_collision> adds an invisible wall and a gate
 trigger.
 
-Xogot adds a collision node as a child of each new mesh. Set the collider type in
-the Modeler preferences. Mesh and convex collision shapes follow geometry changes.
-Box collision shapes change size only when automatic resize is on. Xogot does not
-change collision nodes that you add yourself.
+By default, Xogot adds a `ModelerCollision` child to each new mesh. The mesh
+stays visible when the game runs. In the Modeler preferences, go to
+**Generated Data** and set **New Shape Collider** to **Mesh Collider** to make
+collision match the mesh surface. Modeler updates its mesh and convex collision
+shapes when you edit the mesh. Box collision shapes change size only when
+automatic resize is on.
 
 @Image(source: "modeler-ref-collision-tree.png",
        alt: "The Scene tree showing a Modeler mesh with its generated collision child")
@@ -868,6 +870,20 @@ change collision nodes that you add yourself.
 - **Set Trigger** makes a trigger volume. Xogot adds an `Area3D` with a convex
   collision shape. The mesh is hidden when the game runs. The shortcut is
   Option-Shift-T.
+
+### Add collision to an existing visible mesh
+
+1. If you just used **Set Collider**, undo the action to restore mesh visibility.
+2. Expand the mesh in the Scene tree. If it has a `ModelerCollision` child,
+   it already has collision.
+3. If the static mesh has no collider, select its `MeshInstance3D` node. In the
+   3D viewport, open **Mesh** and select **Create Collision Shape…**.
+4. Set **Collision Shape Placement** to **Static Body Child** and
+   **Collision Shape Type** to **Trimesh**. Select **Create**.
+
+The new collision shape follows the triangles of the mesh. The mesh stays
+visible during gameplay. If you edit the mesh geometry, remove the collision
+body that you added and create it again.
 
 ### Lightmap UVs
 

@@ -293,6 +293,25 @@ For Swift, Xogot drives LLDB, so it does.
 In a project that mixes languages, breakpoints in `.gd` files and breakpoints in
 `.swift` files are routed to the correct debugger automatically.
 
+### Conditional breakpoints
+
+Right-click the gutter and select **Add Conditional Breakpoint...**, or
+right-click a breakpoint and select **Edit Breakpoint...**. You can give a
+breakpoint a Swift condition, such as `health <= 0`, and an ignore count. You
+can also add actions: log or speak a message, play a sound, run a debugger
+command, or run a shell command. LLDB evaluates the condition and the `@exp@`
+expressions in a message.
+
+A **Debugger Command** action accepts the same commands as the command prompt.
+Xogot sends a command that it does not know to LLDB, so `frame variable` and
+`po self` work.
+
+A breakpoint that has one **Log Message** action and continues automatically
+runs fully inside LLDB, if the message does not use `%H`. The game does not
+stop for each hit, so this is the fastest way to log a value.
+
+See <doc:Conditional-Breakpoints> for all the options.
+
 ### Debugging a deployed game
 
 Swift debugging is not limited to a **Local Editor** run. Xogot uses the same
@@ -408,6 +427,8 @@ Swift support is new. These are the limits today:
   the project.
 
 ## See also
+
+- <doc:Conditional-Breakpoints> — conditions, ignore counts and actions
 
 - <doc:Differences-Mac> — how Xogot for Mac differs from Godot on Mac
 - <doc:mac_dotnet> — the same integration, for .NET and C#
